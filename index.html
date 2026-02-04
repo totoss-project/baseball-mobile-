@@ -32,18 +32,21 @@
 
         body {
             font-family: 'Outfit', sans-serif;
-            background-image: url('https://images.unsplash.com/photo-1547820546-59a85d3f2b4e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Make the background fixed */
-            background-color: var(--bg-color); /* Still used for blend mode */
-            background-blend-mode: overlay; /* Blend with the background-color */
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(1200px 800px at 80% 10%, rgba(59, 130, 246, 0.6), transparent 48%),
+                linear-gradient(180deg, rgba(10, 15, 30, 0.55), rgba(10, 15, 30, 0.75));
+            background-size: cover, cover;
+            background-position: center, center;
+            background-attachment: fixed, fixed;
+            background-blend-mode: screen, multiply;
             color: var(--text-primary);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            min-height: 100dvh;
+            padding: clamp(12px, 3vw, 24px);
         }
 
         .page-wrapper {
@@ -53,7 +56,14 @@
             gap: 30px;
             width: 100%;
             max-width: 1000px;
-            padding: 20px;
+            padding: clamp(8px, 2vw, 20px);
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .page-wrapper {
+                gap: 16px;
+            }
         }
 
         .game-container {
@@ -204,6 +214,42 @@
 
         #guess-btn:hover {
             background-color: var(--accent-hover);
+        }
+
+        @media (max-width: 600px) {
+            .game-container {
+                max-width: 100%;
+                padding: 1.25rem;
+                border-radius: 18px;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            #timer {
+                font-size: 1.2rem;
+            }
+
+            .game-status {
+                font-size: 1rem;
+                min-height: 70px;
+            }
+
+            input[type="text"] {
+                font-size: 1.1rem;
+                padding: 0.85rem;
+                letter-spacing: 0.35rem;
+            }
+
+            button {
+                font-size: 0.95rem;
+            }
         }
 
         #guess-btn:active {
